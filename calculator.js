@@ -42,6 +42,51 @@ document.getElementById("btn-pi").addEventListener("click", () => {
     updateDisplay();
 })
 
+document.addEventListener("keydown", (event) => {
+    const key = event.key.toLowerCase();
+
+    if (key === "=" || key === "enter") {
+        event.preventDefault();
+        calculate();
+    }
+    if (key === "_") {
+        currentNumber = currentNumber * -1;
+        updateDisplay();
+    }
+    if (key === "Backspace") {
+        currentNumber = 0;
+        firstNumber = null;
+        operator = "";
+        isDecimal = false;
+        decimalPlace = 10;
+        shouldResetScreen = false;
+        updateDisplay();
+    }
+    if (key === ".") {
+        if (shouldResetScreen === true) {
+            currentNumber = 0;
+            shouldResetScreen = false;
+        }
+        if (isDecimal === false) {
+            decimalPlace = 10;
+            isDecimal = true;
+        }
+        updateDisplay();
+    }
+    if (key === "@") {
+        currentNumber = currentNumber * currentNumber;
+        shouldResetScreen = true;
+        updateDisplay();
+    }
+    if (key === "p") {
+        currentNumber = 3.1416;
+        isDecimal = true;
+        decimalPlace = 100000;
+        shouldResetScreen = false;
+        updateDisplay();
+    }
+});
+
 let currentNumber = 0;
 let firstNumber = null;
 let operator = "";

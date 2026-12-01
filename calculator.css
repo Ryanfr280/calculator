@@ -46,7 +46,7 @@
 }
 
 :root {
-    --page-bg: #1c1c1e;
+    --page-bg: rgba(0, 0, 0, 0.63);
     --body-bg: #2c2c2e;
     --body-border: none;
     --display-bg: #202b24;
