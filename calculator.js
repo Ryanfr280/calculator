@@ -53,7 +53,7 @@ document.addEventListener("keydown", (event) => {
         currentNumber = currentNumber * -1;
         updateDisplay();
     }
-    if (key === "Backspace") {
+    if (key === "backspace") {
         currentNumber = 0;
         firstNumber = null;
         operator = "";
